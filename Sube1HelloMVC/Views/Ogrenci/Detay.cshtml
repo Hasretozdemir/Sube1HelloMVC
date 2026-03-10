@@ -1,0 +1,23 @@
+﻿@model DetayViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>View</title>
+</head>
+<body>
+    <h3>Öğrenci Detayları</h3>
+	<p>ViewData ile gelen Öğrenci  @(((Ogrenci)ViewData["Ogrenci"]).Ad)</p>
+    <p>ViewBag ile gelen öğrenci: @ViewBag.Student.Ad</p>
+    <p>Model ile gelen veri: @Model.Ogrenci.Ad</p>
+    <p>@Model.Ogretmen.Ad</p>
+
+
+</body>
+</html>
+ 
