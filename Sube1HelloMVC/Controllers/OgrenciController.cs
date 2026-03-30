@@ -8,6 +8,7 @@ namespace Sube1HelloMVC.Controllers
     {
         public ViewResult Index()
         {
+            var ogrenciler = new Ogrenci[2];
             return View();
         }
 
