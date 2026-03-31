@@ -8,18 +8,24 @@ namespace Sube1HelloMVC.Controllers
     {
         public ViewResult Index()
         {
-            var ogrenciler = new Ogrenci[2];
-            return View();
+            var list = new List<Ogrenci> {
+
+            new Ogrenci { Ad = "Elif", Soyad = "Özdemir" },
+            new Ogrenci { Ad = "Hasret", Soyad = "Özdemir" },
+
+            };
+
+            return View(list);
         }
 
         public string OgrenciBilgi(int id)
         {
             string ogr;
-            if (id==1)
+            if (id == 1)
             {
                 ogr = "Elif";
             }
-            else if (id==2)
+            else if (id == 2)
             {
                 ogr = "Sude Hasret Sıla";
             }
@@ -42,16 +48,17 @@ namespace Sube1HelloMVC.Controllers
 
             ViewData["ogrenci"] = ogrenci;
             ViewBag.Student = ogrenci;
-           
+
 
             var vm = new DetayViewModel();
             vm.Ogretmen = ogrt;
-            vm.Ogrenci=ogrenci;
+            vm.Ogrenci = ogrenci;
             return View("Detay", vm);
 
         }
 
     }
+   
 }
 //ViewResult: Görünüm sonucu döndüren bir eylem yöntemi türüdür. Bu, bir HTML sayfası veya başka bir görsel temsil döndürmek için kullanılır.
 //string: Bir metin dizesi döndüren bir eylem yöntemi türüdür. Bu, genellikle basit metin yanıtları veya JSON verileri döndürmek için kullanılır.
@@ -62,3 +69,4 @@ namespace Sube1HelloMVC.Controllers
 //Action: Controller sınıfında tanımlanan ve gelen HTTP isteklerini işleyen yöntemlere verilen addır. Her bir Action, belirli bir URL'ye karşılık gelir ve bu URL'ye yapılan istekler bu Action tarafından işlenir. Action'lar, genellikle bir ViewResult veya başka bir türde sonuç döndürürler ve bu sonuç, istemciye geri gönderilir. Action'lar, kullanıcıdan gelen verileri alabilir, işleyebilir ve uygun yanıtları oluşturabilirler.
 //OgrenciController, OgrenciDetay gibi bir Action içerir. Bu Action, bir Ogrenci nesnesi oluşturur, bu nesneyi ViewData'ya ekler ve Detay adlı bir görünümü döndürür. Bu şekilde, OgrenciDetay Action'ı, Ogrenci nesnesini görünümle paylaşarak kullanıcıya detaylı bilgi sunar.
 //daynamic: bu yapı herşeyi yapmanıza izin veirir kullanınca hata alırsınız 
+//Bİr class bir interface'i implemente ettiğinde, o interface'de tanımlanan tüm üyeleri (metotlar, özellikler vb.) kendi içinde tanımlamak zorundadır. Bu, interface'in bir sözleşme olduğunu ve onu implement eden sınıfın bu sözleşmeye uyması gerektiğini gösterir. Eğer bir sınıf, implement ettiği interface'deki üyeleri tanımlamazsa, derleyici hata verecektir çünkü sınıf, interface'in gereksinimlerini karşılamamış olur. Bu nedenle, bir class bir interface'i implement ettiğinde, o interface'deki tüm üyeleri tanımlamak zorundadır.

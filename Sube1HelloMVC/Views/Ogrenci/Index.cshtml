@@ -1,6 +1,26 @@
-﻿
+﻿@model IEnumerable<Ogrenci>
+@*Bu model, IEnumerable Interfacenini Implement eden tüm koleksiyonları karşılayabilir.
 @{
 	ViewData["Title"] = "İndex";
 }
 
 <h1>Öğrenci Listesi </h1>
+
+<table>
+	<thead>
+		<tr>
+			<th>Ad</th>
+			<th>Soyad</th>
+		</tr>
+	</thead>
+	<tbody>
+
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@item.Ad</td>
+				<td>@item.Soyad</td>
+			</tr>
+		}
+		</tbody>
+	</table>
